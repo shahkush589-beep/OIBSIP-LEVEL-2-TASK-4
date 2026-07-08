@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayne Enterprises - Secure Logon Terminal</title>
+    <!-- Google Fonts for Batman Theme (Bebas Neue, Rajdhani & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic FX Canvas for rain, fog, and Bat-Signal -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Gotham city background layer -->
+    <div class="gotham-skyline">
+        <div class="city-layer layer-back"></div>
+        <div class="city-layer layer-mid"></div>
+        <div class="city-layer layer-front"></div>
+    </div>
+
+    <!-- White lightning flash overlay -->
+    <div id="lightning-flash"></div>
+
+    <!-- Container for dynamic alert notifications -->
+    <div id="alert-container" class="alert-container">
+        <div id="alert-message" class="alert"></div>
+    </div>
+
+    <!-- MAIN INTERFACE WRAPPER (SHOWN BY DEFAULT) -->
+    <div id="main-content" class="main-content-visible">
+        
+        <!-- 1. LOGIN CARD VIEW -->
+        <div id="login-view" class="card active">
+            <div class="batman-brand">
+                <img src="Batman-Logo-2000.png" class="bat-logo-img" alt="Batman Logo">
+                <div class="signal-bg-glow"></div>
+            </div>
+            <h2>WAYNE ENTERPRISES</h2>
+            <div class="terminal-separator">[ SECURE PORTAL logon ]</div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="login-username" required placeholder="Agent Username" autocomplete="username">
+                    <span class="bar"></span>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="login-password" required placeholder="Access Keycode" autocomplete="current-password">
+                    <span class="bar"></span>
+                    <a href="#" class="forgot-pwd">Recover Key?</a>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">Store Terminal Session</label>
+                </div>
+
+                <button type="submit" class="btn">Decrypt Mains</button>
+            </form>
+
+            <div class="footer-text">
+                Need Credentials? <a onclick="navigateTo('register')">Create Profile</a>
+            </div>
+        </div>
+
+        <!-- 2. REGISTER CARD VIEW -->
+        <div id="register-view" class="card">
+            <div class="batman-brand">
+                <img src="Batman-Logo-2000.png" class="bat-logo-img" alt="Batman Logo">
+                <div class="signal-bg-glow"></div>
+            </div>
+            <h2>CREATE ACCREDITATION</h2>
+            <div class="terminal-separator">[ ENCRYPTION KEY GEN ]</div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <input type="text" id="register-username" required placeholder="Designate Username" autocomplete="username">
+                    <span class="bar"></span>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="register-password" required placeholder="Choose Keycode" autocomplete="new-password">
+                    <span class="bar"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="register-confirm-password" required placeholder="Verify Keycode" autocomplete="new-password">
+                    <span class="bar"></span>
+                </div>
+
+                <button type="submit" class="btn">Establish Key</button>
+            </form>
+
+            <div class="footer-text">
+                Authorized? <a onclick="navigateTo('login')">Return to Terminal</a>
+            </div>
+        </div>
+
+        <!-- 3. PROTECTED DASHBOARD CARD VIEW -->
+        <div id="dashboard-view" class="dashboard-fullscreen">
+            <div class="dashboard-container">
+                <div class="hud-ring-wrapper">
+                    <svg class="hud-ring" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="rgba(255, 190, 11, 0.2)" stroke-width="1.5" fill="none" stroke-dasharray="8 6" />
+                        <circle cx="50" cy="50" r="38" stroke="var(--accent-amber)" stroke-width="2" fill="none" stroke-dasharray="120 40" class="rotating-ring" />
+                        <circle cx="50" cy="50" r="30" stroke="var(--accent-amber)" stroke-dasharray="5 15" stroke-width="1" fill="none" />
+                        <path d="M 50,22 L 50,30 M 50,70 L 50,78 M 22,50 L 30,50 M 70,50 L 78,50" stroke="var(--accent-amber)" stroke-width="2" />
+                    </svg>
+                    <img src="Batman-Logo-2000.png" class="hud-bat-logo-img" alt="Batman Logo">
+                </div>
+                <h1 id="welcome-message">Access Granted: Welcome, Agent</h1>
+                <p class="dashboard-subtitle">Gotham City Intranet Mainframe - Secured Directory</p>
+                <div class="terminal-separator">[ ENCRYPTED CONNECTION ACTIVE ]</div>
+                
+                <div class="realm-stats">
+                    <div class="stat-card">
+                        <div class="stat-num status-secure">SECURE</div>
+                        <div class="stat-label">Arkham Asylum</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num status-online">ONLINE</div>
+                        <div class="stat-label">GCPD Database</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num status-encrypted">ENCRYPTED</div>
+                        <div class="stat-label">Wayne Tower</div>
+                    </div>
+                </div>
+
+                <button id="logout-btn" class="btn btn-logout">Terminate Session</button>
+            </div>
+        </div>
+    </div>
+    <!-- External JavaScript logic -->
+    <script src="script.js"></script>
+</body>
+</html>
